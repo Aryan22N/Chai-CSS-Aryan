@@ -1,4 +1,4 @@
-# ☕ Chai CSS Aryan
+# ☕ Chai CSS 
 
 A **mini utility-first CSS engine** inspired by Tailwind CSS — built from scratch using JavaScript.
 
