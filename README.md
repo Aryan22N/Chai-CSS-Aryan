@@ -1,4 +1,4 @@
-# ☕ Chai CSS 
+# ☕ Chai CSS
 
 A **mini utility-first CSS engine** inspired by Tailwind CSS — built from scratch using JavaScript.
 
@@ -39,7 +39,7 @@ npm install chai-css-aryan
 
 ```html
 <script type="module">
-  import chaiCSS from "../../chai-css/index.js";
+  import chaiCSS from "./node_modules/chai-css-aryan/index.js";
   chaiCSS();
 </script>
 ```
@@ -57,7 +57,7 @@ npm install chai-css-aryan
   </head>
   <body>
     <h1
-      class="chai-p-4 chai-text-3xl chai-bg-green-500 chai-text-white chai-rounded-lg"
+      class="chai-p-4 chai-text-xl chai-bg-green-500 chai-text-white chai-br-lg"
     >
       Hello Aryan 🚀
     </h1>
@@ -67,6 +67,13 @@ npm install chai-css-aryan
     >
       Lorem ipsum dolor sit amet consectetur adipisicing elit.
     </p>
+
+    <div class="chai-card">
+      <h2 class="chai-text-lg chai-font-bold chai-text-gray-800">Card Title</h2>
+      <p class="chai-text-sm chai-text-gray-500 chai-mt-2">
+        This is a built-in card component.
+      </p>
+    </div>
 
     <script type="module">
       import chaiCSS from "chai-css-aryan";
@@ -95,7 +102,7 @@ npm install chai-css-aryan
 | `chai-mb-{n}` | Margin bottom       | `margin-bottom: 16px;`  |
 | `chai-ml-{n}` | Margin left         | `margin-left: 16px;`    |
 
-Spacing scale: `0` `1`=4px `2`=8px `3`=12px `4`=16px `5`=20px — or pass any raw number (e.g. `chai-p-24` → `24px`).
+Spacing scale: `0` · `1`=4px · `2`=8px · `3`=12px · `4`=16px · `5`=20px — or pass any raw number (e.g. `chai-p-24` → `24px`).
 
 ---
 
@@ -117,7 +124,7 @@ Spacing scale: `0` `1`=4px `2`=8px `3`=12px `4`=16px `5`=20px — or pass any ra
 | `chai-uppercase`     | Uppercase text    | `text-transform: uppercase;`     |
 | `chai-lowercase`     | Lowercase text    | `text-transform: lowercase;`     |
 
-**Font sizes:** `xs`=12px · `sm`=14px · `base`=16px · `lg`=18px · `xl`=20px · `2xl`=24px · `3xl`=30px · `4xl`=36px · `5xl`=48px · `6xl`=60px · `7xl`=72px
+**Font sizes:** `xs`=12px · `sm`=14px · `base`=16px · `lg`=18px · `xl`=20px
 
 **Font weights:** `thin` · `extralight` · `light` · `normal` · `medium` · `semibold` · `bold` · `extrabold` · `black`
 
@@ -136,6 +143,8 @@ All color utilities follow the pattern `chai-{property}-{color}-{shade}`.
 | `chai-bg-black`               | Black background | `background-color: #000000;`        |
 | `chai-text-white`             | White text       | `color: #ffffff;`                   |
 | `chai-text-black`             | Black text       | `color: #000000;`                   |
+| `chai-border-white`           | White border     | `border-color: #ffffff;`            |
+| `chai-border-black`           | Black border     | `border-color: #000000;`            |
 | `chai-bg-{value}`             | Raw background   | `background: linear-gradient(...);` |
 | `chai-opacity-{n}`            | Opacity (0–100)  | `opacity: 0.5;`                     |
 
@@ -147,30 +156,51 @@ All color utilities follow the pattern `chai-{property}-{color}-{shade}`.
 
 ### Border
 
-| Class                 | Description        | Example Output          |
-| --------------------- | ------------------ | ----------------------- |
-| `chai-b-{n}`          | Border (all sides) | `border: 2px solid;`    |
-| `chai-border-solid`   | Solid border       | `border-style: solid;`  |
-| `chai-border-dashed`  | Dashed border      | `border-style: dashed;` |
-| `chai-border-dotted`  | Dotted border      | `border-style: dotted;` |
-| `chai-border-double`  | Double border      | `border-style: double;` |
-| `chai-border-none`    | No border          | `border-style: none;`   |
-| `chai-rounded-{size}` | Border radius      | `border-radius: 8px;`   |
+| Class                | Description        | Example Output          |
+| -------------------- | ------------------ | ----------------------- |
+| `chai-b-{n}`         | Border (all sides) | `border: 2px solid;`    |
+| `chai-border-solid`  | Solid border       | `border-style: solid;`  |
+| `chai-border-dashed` | Dashed border      | `border-style: dashed;` |
+| `chai-border-dotted` | Dotted border      | `border-style: dotted;` |
+| `chai-border-double` | Double border      | `border-style: double;` |
+| `chai-border-none`   | No border          | `border-style: none;`   |
+| `chai-br-{size}`     | Border radius      | `border-radius: 8px;`   |
 
 **Radius sizes:** `none` · `sm` · `DEFAULT` · `md` · `lg` · `xl` · `2xl` · `3xl` · `full`
 
+> ⚠️ Note: Border radius uses `chai-br-{size}`, **not** `chai-rounded-{size}`.
+
 ---
 
-### Shadow
+### 🃏 Card (Built-in Component)
 
-| Class              | Description    |
-| ------------------ | -------------- |
-| `chai-shadow`      | Default shadow |
-| `chai-shadow-sm`   | Small shadow   |
-| `chai-shadow-md`   | Medium shadow  |
-| `chai-shadow-lg`   | Large shadow   |
-| `chai-shadow-xl`   | Extra large    |
-| `chai-shadow-none` | Remove shadow  |
+Chai CSS ships with a ready-to-use **card component** — no configuration needed. Just add the class and get a styled white card with padding, rounded corners, and a shadow.
+
+| Class          | Description                               |
+| -------------- | ----------------------------------------- |
+| `chai-card`    | Default card (24px padding, 12px radius)  |
+| `chai-card-sm` | Compact card (16px padding, 8px radius)   |
+| `chai-card-lg` | Spacious card (40px padding, 16px radius) |
+
+```html
+<!-- Default card -->
+<div class="chai-card">
+  <h2>Card Title</h2>
+  <p>Some content goes here.</p>
+</div>
+
+<!-- Small card -->
+<div class="chai-card-sm">
+  <p>Compact card content.</p>
+</div>
+
+<!-- Large card -->
+<div class="chai-card-lg">
+  <p>Spacious card content.</p>
+</div>
+```
+
+Each variant generates a white background, box shadow, and border radius automatically — no extra classes needed.
 
 ---
 
@@ -187,6 +217,8 @@ All color utilities follow the pattern `chai-{property}-{color}-{shade}`.
 | `chai-cursor-not-allowed` | Not-allowed cursor      |
 | `chai-cursor-wait`        | Wait cursor             |
 | `chai-cursor-text`        | Text cursor             |
+| `chai-cursor-move`        | Move cursor             |
+| `chai-cursor-auto`        | Auto cursor             |
 
 ---
 
@@ -194,7 +226,7 @@ All color utilities follow the pattern `chai-{property}-{color}-{shade}`.
 
 1. Scans all elements in the DOM
 2. Extracts class names starting with `chai-`
-3. Matches them against utility functions (exact match first, then key+value)
+3. Matches them against utility functions (exact match first, then key+value split)
 4. Generates CSS dynamically
 5. Injects styles into a `<style id="chai-css">` tag
 

@@ -1,9 +1,16 @@
 {
   "name": "chai-css-aryan",
-  "version": "1.0.2",
+  "version": "1.0.4",
   "description": "Mini utility-first CSS engine like Tailwind",
   "main": "index.js",
-  "keywords": ["css", "utility-css", "tailwind-like"],
-   "author": "Aryan Nandanwar",
-  "license": "ISC"
+  "keywords": [
+    "css",
+    "utility-css",
+    "tailwind-like"
+  ],
+  "author": "Aryan Nandanwar",
+  "license": "ISC",
+  "dependencies": {
+    "chai-css-aryan": "^1.0.4"
+  }
 }

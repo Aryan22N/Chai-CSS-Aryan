@@ -234,6 +234,19 @@ function chaiCSS() {
     full: "9999px",
   };
 
+  // ── Font Weight ───────────────────────────────────────────────────────────
+  const fontWeights = {
+    thin: "100",
+    extralight: "200",
+    light: "300",
+    normal: "400",
+    medium: "500",
+    semibold: "600",
+    bold: "700",
+    extrabold: "800",
+    black: "900",
+  };
+
   // =========================================================================
   // UTILITIES
   // =========================================================================
@@ -324,6 +337,17 @@ function chaiCSS() {
   ["pointer", "default", "not-allowed", "wait", "text", "move", "auto"].forEach(
     (c) => (utilities[`chai-cursor-${c}`] = () => `cursor:${c};`),
   );
+
+  // ── Card ─────────────────────────────────────────────────────────────────
+  // chai-card         → base white card with padding, rounded corners, shadow
+  // chai-card-sm      → compact version (less padding, smaller radius)
+  // chai-card-lg      → spacious version (more padding, larger radius)
+  utilities["chai-card"] = () =>
+    `background-color:#ffffff;padding:24px;border-radius:12px;box-shadow:0 4px 6px -1px rgb(0 0 0/0.1),0 2px 4px -2px rgb(0 0 0/0.1);`;
+  utilities["chai-card-sm"] = () =>
+    `background-color:#ffffff;padding:16px;border-radius:8px;box-shadow:0 1px 3px 0 rgb(0 0 0/0.1),0 1px 2px -1px rgb(0 0 0/0.1);`;
+  utilities["chai-card-lg"] = () =>
+    `background-color:#ffffff;padding:40px;border-radius:16px;box-shadow:0 10px 15px -3px rgb(0 0 0/0.1),0 4px 6px -4px rgb(0 0 0/0.1);`;
 
   const used = new Set();
   let css = "";
